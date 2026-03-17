@@ -1,0 +1,50 @@
+<html>
+<head>
+    <title>Тестирование API</title>
+    <meta charset="utf-8">
+    <style>
+        body { font-family: Arial; margin: 20px; background: #f0f0f0; }
+        .container { max-width: 800px; margin: 0 auto; background: white; padding: 20px; border-radius: 10px; }
+        .endpoint { margin: 20px 0; padding: 20px; border: 1px solid #ddd; border-radius: 5px; }
+        input, textarea, button { margin: 5px 0; padding: 8px; width: 100%; }
+        button { background: #007bff; color: white; border: none; padding: 10px; cursor: pointer; }
+        pre { background: #f8f9fa; padding: 15px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 Тестирование API объявлений</h1>
+        
+        <div class="endpoint">
+            <h3>📝 Регистрация</h3>
+            <input type="email" id="reg-email" placeholder="Email" value="test@example.com">
+            <input type="password" id="reg-password" placeholder="Пароль" value="123456">
+            <button onclick="register()">Зарегистрироваться</button>
+        </div>
+        
+        <div class="result">
+            <h3>Результат:</h3>
+            <pre id="result">Здесь появится результат...</pre>
+        </div>
+    </div>
+    
+    <script>
+        async function register() {
+            const email = document.getElementById('reg-email').value;
+            const password = document.getElementById('reg-password').value;
+            
+            try {
+                const response = await fetch('/register', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({email, password})
+                });
+                const data = await response.json();
+                document.getElementById('result').textContent = JSON.stringify(data, null, 2);
+            } catch (error) {
+                document.getElementById('result').textContent = 'Ошибка: ' + error;
+            }
+        }
+    </script>
+</body>
+</html>
